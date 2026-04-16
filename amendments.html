@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Major Constitutional Amendments of India — from the 1st Amendment (1951) to the 106th Amendment (2023)."/>
+  <meta name="keywords" content="Constitutional Amendments India, 42nd Amendment, 44th Amendment, 73rd Amendment, Preamble Amendment"/>
+  <title>Amendments – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Constitutional Evolution</div><h1>Major <em>Amendments</em></h1><p>106 amendments since 1951 have shaped and evolved the Constitution. Here are the most significant ones that changed India's legal landscape.</p></div>
+<main>
+  <section class="section"><div class="container">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center;">
+      <span class="section-tag" style="margin:0;">Showing ${AMENDMENTS ? AMENDMENTS.length : ''} key amendments</span>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:2rem;">Source: Constitution of India, Ministry of Law &amp; Justice &mdash; <a href="https://legislative.gov.in" target="_blank" rel="noopener" style="color:var(--saffron);">legislative.gov.in</a>; PRS Legislative Research</p>
+    <div id="amendments-container"></div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('amendments.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+document.getElementById('amendments-container').innerHTML = `<div style="display:grid;gap:1rem;">` +
+  AMENDMENTS.map((a,i) => `
+    <div class="amend-card animate-on-scroll delay-${i%4}">
+      <div>
+        <div class="amend-num">${a.num}</div>
+        <div class="amend-year">${a.year}</div>
+      </div>
+      <div>
+        <div class="amend-title">${a.title}</div>
+        <div class="amend-desc">${a.desc}</div>
+        <div class="amend-why">💡 Why it matters: ${a.why}</div>
+      </div>
+    </div>`).join('') + '</div>';
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Know your Fundamental Rights under the Indian Constitution — what you can do, what you cannot do, and real-life examples."/>
+  <meta name="keywords" content="Fundamental Rights India, Right to Equality, Right to Freedom, Article 21, Know Your Rights"/>
+  <title>Know Your Rights – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Fundamental Rights</div><h1>Know Your <em>Rights</em></h1><p>Every Indian citizen has 6 Fundamental Rights guaranteed by the Constitution. Here's what they mean in plain language — what you can do, what you cannot, and real-life examples.</p></div>
+<main>
+  <section class="section"><div class="container">
+    <!-- Rights Banner -->
+    <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius-lg);padding:2rem;margin-bottom:3rem;color:#fff;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;">
+      
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:0.5rem;">Your Rights are Enforceable</h2>
+        <p style="color:rgba(255,255,255,0.75);font-size:0.95rem;max-width:600px;line-height:1.75;">Fundamental Rights (Articles 12–35, Part III) are directly enforceable — you can approach the Supreme Court under Article 32 or a High Court under Article 226 if your rights are violated. No other law can take them away.</p>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:0.75rem;">Source: Constitution of India, Part III (Articles 12–35); Supreme Court of India</p>
+      </div>
+    </div>
+    <div class="grid-2" id="rights-grid"></div>
+    <div style="margin-top:4rem;background:var(--bg-alt);border-radius:var(--radius-lg);padding:2.5rem;">
+      <span class="section-tag">Important Note</span>
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:1rem;">Rights are Subject to Reasonable Restrictions</h3>
+      <p style="color:var(--text-secondary);line-height:1.8;font-size:0.95rem;">Fundamental Rights are not absolute. The State can impose reasonable restrictions in the interest of: (1) Sovereignty and integrity of India (2) Security of the State (3) Friendly relations with foreign states (4) Public order (5) Decency and morality (6) Contempt of court, defamation, incitement to offence. The restrictions must be <em>reasonable</em> — courts can strike down unreasonable restrictions.</p>
+    </div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('rights.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+const RIGHTS = [
+  { icon:'⚖️', title:'Right to Equality', article:'Articles 14–18', can:['Be treated equally before the law regardless of religion, caste, sex, or birthplace','Get equal opportunities in government employment','Access public places freely'], cannot:['Face arbitrary discrimination by the State','Be subjected to untouchability practices (abolished by Art. 17)','Be denied access based on caste or religion in public spaces'], example:'<strong>Real-Life:</strong> If a government office refuses to serve you because of your caste, that violates Article 14 and 15. You can file a complaint with the NHRC or approach the High Court.'},
+  { icon:'🗣️', title:'Right to Freedom', article:'Articles 19–22', can:['Speak your opinion and express yourself','Form peaceful assemblies and associations','Move freely and reside anywhere in India','Practice any trade or profession'], cannot:['Incite violence, threaten national security, or commit contempt of court','Hold unlawful assemblies causing breach of public peace','Be detained beyond 24 hours without being produced before a magistrate'], example:'<strong>Real-Life:</strong> If you are arrested, you have the right to be told why, consult a lawyer, and be produced before a magistrate within 24 hours (Article 22). Violation entitles you to a habeas corpus writ.'},
+  { icon:'🚫', title:'Right Against Exploitation', article:'Articles 23–24', can:['Be free from forced labor (begar and similar practices)','Ensure children under 14 are not employed in hazardous industries','Seek legal action against those who traffic humans'], cannot:['Be compelled to work against your will without wages (bonded labor)','Employ children under 14 in factories, mines, or dangerous occupations'], example:'<strong>Real-Life:</strong> The Bonded Labour System (Abolition) Act and Child Labour (Prohibition) Act give effect to these rights. A landlord cannot force a laborer to work without payment — it is unconstitutional.'},
+  { icon:'🕌', title:'Right to Religion', article:'Articles 25–28', can:['Freely profess, practice, and propagate your religion','Establish and manage religious institutions','Be free from compulsory taxation to support other religions'], cannot:['Disrupt public order, morality, or health in the name of religion','Force others to convert against their will (many states have anti-conversion laws)','Conduct religious instruction in State-funded schools'], example:'<strong>Real-Life:</strong> A state cannot ban wearing of religious symbols or attire in public spaces — this was affirmed in several High Court cases regarding the hijab and turban controversies.'},
+  { icon:'📚', title:'Cultural & Educational Rights', article:'Articles 29–30', can:['Any community with a distinct language/culture can preserve it','Minorities can establish and administer educational institutions','Not be denied admission to State-aided institutions on grounds of religion or language'], cannot:['Receive admission based only on religion or language to the exclusion of others','Misuse minority institution status to deny quality education'], example:'<strong>Real-Life:</strong> Minority institutions like St. Stephen\'s College (Delhi) or Aligarh Muslim University can give preference to their minority community in admissions, protected by Article 30.'},
+  { icon:'🏛️', title:'Right to Constitutional Remedies', article:'Article 32', can:['Directly approach the Supreme Court if any Fundamental Right is violated','Apply for writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto','Get your rights enforced even against the government'], cannot:['File frivolous petitions — courts can dismiss with costs','Use Article 32 for non-fundamental right grievances (use High Court under Art. 226)'], example:'<strong>Real-Life:</strong> The Right to Privacy case (K.S. Puttaswamy, 2017) was filed directly in the Supreme Court under Article 32 and resulted in a landmark 9-judge bench ruling that privacy is a fundamental right.'},
+];
+
+document.getElementById('rights-grid').innerHTML = RIGHTS.map((r,i) => `
+  <article class="right-card animate-on-scroll delay-${i%3}">
+    <div class="right-icon" aria-hidden="true">${r.icon}</div>
+    <h2 class="right-title">${r.title}</h2>
+    <div class="right-article">${r.article}</div>
+    <div class="right-can">
+      <h4>✅ You CAN</h4>
+      <ul class="right-list">${r.can.map(c=>`<li>${c}</li>`).join('')}</ul>
+    </div>
+    <div class="right-cannot">
+      <h4>❌ You CANNOT</h4>
+      <ul class="right-list">${r.cannot.map(c=>`<li>${c}</li>`).join('')}</ul>
+    </div>
+    <div class="right-example">${r.example}</div>
+  </article>`).join('');
+</script>
+</body>
+</html>

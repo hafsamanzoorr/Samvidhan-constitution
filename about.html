@@ -1,0 +1,122 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="History of the Indian Constitution — from the Constituent Assembly in 1946 to its enactment in 1950."/>
+  <meta name="keywords" content="Indian Constitution History, Constituent Assembly, B.R. Ambedkar, 1950, India Independence"/>
+  <title>About – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .makers-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; }
+    .maker-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; text-align:center; transition:all var(--transition); }
+    .maker-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--saffron); }
+    .maker-avatar { width:90px; height:90px; border-radius:50%; margin:0 auto 1rem; border:2px solid var(--saffron); display:flex; align-items:center; justify-content:center; background:var(--navy); font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--gold); letter-spacing:0.04em; }
+    .maker-name { font-family:var(--font-display); font-size:1.1rem; font-weight:700; margin-bottom:0.25rem; }
+    .maker-role { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--saffron); margin-bottom:0.75rem; }
+    .maker-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.65; }
+    .sources-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:0.75rem; }
+    .source-item { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.25rem; display:flex; gap:0.75rem; align-items:flex-start; }
+    .source-flag { font-size:1.4rem; flex-shrink:0; }
+    .source-text h4 { font-size:0.88rem; font-weight:700; margin-bottom:0.2rem; }
+    .source-text p { font-size:0.78rem; color:var(--text-muted); }
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">History &amp; Background</div><h1>About the <em>Constitution</em></h1><p>Trace the journey from British colonial rule to a sovereign republic — the story of how India's supreme law was born.</p></div>
+<main>
+  <section class="section"><div class="container">
+    <span class="section-tag">Timeline</span>
+    <h2 class="section-title">From <em>Colony to Constitution</em></h2>
+    <p class="section-subtitle">Key milestones from 1858 to 1950 that shaped India's constitutional journey.</p>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;">Source: NCERT Political Science Textbooks; Constitution of India, Ministry of Law &amp; Justice; legislative.gov.in</p>
+    <div class="timeline" id="timeline-container"></div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container">
+    <span class="section-tag">The Architects</span>
+    <h2 class="section-title">Makers of the <em>Constitution</em></h2>
+    <p class="section-subtitle">The visionaries who debated and crafted India's supreme law over 2 years, 11 months, and 18 days.</p>
+    <div class="makers-grid" id="makers-grid"></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <span class="section-tag">Borrowed Features</span>
+    <h2 class="section-title">Sources of the <em>Constitution</em></h2>
+    <p class="section-subtitle">India's Constitution is often called a "borrowed constitution" — it drew from at least 10 constitutions worldwide.</p>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;">Source: D.D. Basu, <em>Introduction to the Constitution of India</em>; M. Laxmikanth, <em>Indian Polity</em></p>
+    <div class="sources-list" id="sources-list"></div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('about.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+const TIMELINE = [
+  {year:"1858",color:"",event:"Government of India Act, 1858",desc:"British Crown took direct control of India from East India Company after the 1857 revolt. Viceroy replaced Governor-General."},
+  {year:"1909",color:"",event:"Morley-Minto Reforms",desc:"Indian Councils Act 1909 — expanded legislative councils, introduced separate electorates for Muslims. First seeds of representative governance."},
+  {year:"1919",color:"",event:"Montagu-Chelmsford Reforms",desc:"Government of India Act 1919 — introduced dyarchy in provinces, expanded franchise and provincial autonomy."},
+  {year:"1928",color:"",event:"Nehru Report",desc:"Motilal Nehru's committee drafted India's first constitutional framework — proposed Dominion Status, fundamental rights, and a parliamentary system."},
+  {year:"1935",color:"",event:"Government of India Act, 1935",desc:"Most significant colonial constitutional document. Introduced provincial autonomy, three Lists, Federal Court, and Reserve Bank. ~250 provisions borrowed into India's Constitution."},
+  {year:"1942",color:"",event:"Quit India Movement",desc:"Gandhi launched 'Do or Die.' British cracked down but could not suppress the demand for independence."},
+  {year:"1946",color:"green",event:"Constituent Assembly Formed",desc:"Cabinet Mission Plan proposed the Constituent Assembly. First session on December 9, 1946. Dr. Rajendra Prasad elected permanent President. 299 members from provinces and princely states."},
+  {year:"1947",color:"green",event:"Independence & Drafting Committee",desc:"August 15, 1947 — India became independent. Drafting Committee formed August 29, 1947 with Dr. B.R. Ambedkar as Chairman. 7 members and constitutional adviser Sir B.N. Rau."},
+  {year:"1948",color:"green",event:"Draft Constitution Published",desc:"February 21, 1948 — First draft published for public discussion. Over 7,635 amendments proposed; 2,473 formally moved and discussed on the floor."},
+  {year:"1949",color:"green",event:"Constitution Adopted — November 26",desc:"After 11 sessions, 165 working days, and 2 years 11 months 18 days — the Constitution was ADOPTED. November 26 is now Constitution Day (Samvidhan Diwas)."},
+  {year:"1950",color:"green",event:"Constitution Enacted — January 26 🎉",desc:"The Constitution came into force on January 26, 1950 — chosen to commemorate Purna Swaraj Day (1930). India became a Sovereign Democratic Republic. Dr. Rajendra Prasad became the first President."},
+];
+
+const MAKERS = [
+  {name:"Dr. B.R. Ambedkar",role:"Chairman, Drafting Committee",desc:"Principal architect of the Constitution. Jurist, economist, and social reformer who led the 7-member Drafting Committee over nearly 3 years."},
+  {name:"Jawaharlal Nehru",role:"Objectives Resolution",desc:"India's first Prime Minister who moved the Objectives Resolution — the philosophical foundation that shaped the Preamble."},
+  {name:"Dr. Rajendra Prasad",role:"President, Constituent Assembly",desc:"Presided over all 165 days of debate with impartiality. Became India's first President when the Constitution came into force in 1950."},
+  {name:"Sardar Vallabhbhai Patel",role:"Integration & Advisory Committee",desc:"Integrated 562 princely states into the Union. Chaired the Advisory Committee on Fundamental Rights and Minorities."},
+  {name:"Sir Alladi Krishnaswami Ayyar",role:"Drafting Committee Member",desc:"Eminent constitutional lawyer who shaped provisions on Union-State relations, the judiciary, and emergency powers."},
+  {name:"Sir B.N. Rau",role:"Constitutional Adviser",desc:"Studied constitutions of the USA, UK, Ireland, and Canada, and prepared the initial draft presented to the Drafting Committee."},
+];
+
+const SOURCES = [
+  {flag:"🇬🇧",country:"United Kingdom",feature:"Parliamentary government, Rule of Law, Single citizenship, Writ system"},
+  {flag:"🇺🇸",country:"United States",feature:"Fundamental Rights, Judicial Review, Federal structure, Impeachment of President"},
+  {flag:"🇮🇪",country:"Ireland",feature:"Directive Principles of State Policy, Nomination to Rajya Sabha, Emergency provisions"},
+  {flag:"🇨🇦",country:"Canada",feature:"Federal system with strong Centre, Residual powers with Centre, Advisory jurisdiction"},
+  {flag:"🇦🇺",country:"Australia",feature:"Concurrent List, Freedom of trade and commerce, Joint sitting of Parliament"},
+  {flag:"🇩🇪",country:"Germany (Weimar)",feature:"Emergency provisions and suspension of Fundamental Rights during National Emergency"},
+  {flag:"🇿🇦",country:"South Africa",feature:"Amendment procedure of Article 368, Election of members of Rajya Sabha"},
+  {flag:"🇷🇺",country:"USSR (Russia)",feature:"Fundamental Duties, Ideals of justice (social, economic, political) in the Preamble"},
+  {flag:"🇯🇵",country:"Japan",feature:"'Procedure Established by Law' in Article 21 (Right to Life)"},
+  {flag:"🇫🇷",country:"France",feature:"Ideals of liberty, equality, fraternity in the Preamble"},
+];
+
+document.getElementById('timeline-container').innerHTML = TIMELINE.map(t => `
+  <div class="tl-item ${t.color} animate-on-scroll">
+    <div class="tl-dot"></div>
+    <div class="tl-year">${t.year}</div>
+    <div class="tl-content">
+      <h3>${t.event}</h3>
+      <p>${t.desc}</p>
+    </div>
+  </div>`).join('');
+
+document.getElementById('makers-grid').innerHTML = MAKERS.map(m => {
+  const initials = m.name.replace(/^(Dr\.|Sir|Sardar)\s+/i,'').split(' ').map(w=>w[0]).filter((_,i,a)=>i===0||i===a.length-1).join('');
+  return `
+  <div class="maker-card animate-on-scroll">
+    <div class="maker-avatar">${initials}</div>
+    <div class="maker-name">${m.name}</div>
+    <div class="maker-role">${m.role}</div>
+    <div class="maker-desc">${m.desc}</div>
+  </div>`;
+}).join('');
+
+document.getElementById('sources-list').innerHTML = SOURCES.map(s => `
+  <div class="source-item animate-on-scroll">
+    <div class="source-flag">${s.flag}</div>
+    <div class="source-text"><h4>${s.country}</h4><p>${s.feature}</p></div>
+  </div>`).join('');
+</script>
+</body>
+</html>

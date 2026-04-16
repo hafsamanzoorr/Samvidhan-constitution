@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Samvidhan — India's premier educational platform for the Constitution of India. Explore articles, fundamental rights, amendments, and landmark cases."/>
+  <meta name="keywords" content="Indian Constitution, Fundamental Rights, Articles, DPSP, Amendments, Constitutional Law, India, Civic Education"/>
+  <title>Samvidhan — Explore the Indian Constitution</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HOME-SPECIFIC STYLES ── */
+    .dyk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .intro-block { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .intro-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text-secondary); margin-bottom: 1.2rem; }
+    .intro-img-panel {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .intro-img-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(232,105,42,0.15), transparent 60%);
+    }
+    .emblem { font-size: 5rem; display: block; margin-bottom: 1.5rem; }
+    .intro-img-panel h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .intro-img-panel p { font-size: 0.92rem; color: rgba(255,255,255,0.72); line-height: 1.75; }
+    .quick-links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .ql-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      text-decoration: none;
+      transition: all var(--transition);
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .ql-card:hover { transform: translateY(-3px); border-color: var(--saffron); box-shadow: var(--shadow-md); }
+    .ql-icon { font-size: 2rem; }
+    .ql-label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) { .intro-block { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-chakra" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="150" cy="150" r="140" fill="none" stroke="white" stroke-width="3"/>
+      <circle cx="150" cy="150" r="15" fill="none" stroke="white" stroke-width="3"/>
+      <g stroke="white" stroke-width="2">
+        <line x1="150" y1="10" x2="150" y2="50"/>
+        <line x1="150" y1="250" x2="150" y2="290"/>
+        <line x1="10" y1="150" x2="50" y2="150"/>
+        <line x1="250" y1="150" x2="290" y2="150"/>
+        <line x1="40" y1="40" x2="68" y2="68"/>
+        <line x1="260" y1="260" x2="232" y2="232"/>
+        <line x1="260" y1="40" x2="232" y2="68"/>
+        <line x1="40" y1="260" x2="68" y2="232"/>
+        <line x1="20" y1="90" x2="56" y2="106"/>
+        <line x1="280" y1="210" x2="244" y2="194"/>
+        <line x1="90" y1="20" x2="106" y2="56"/>
+        <line x1="210" y1="280" x2="194" y2="244"/>
+        <line x1="280" y1="90" x2="244" y2="106"/>
+        <line x1="20" y1="210" x2="56" y2="194"/>
+        <line x1="210" y1="20" x2="194" y2="56"/>
+        <line x1="90" y1="280" x2="106" y2="244"/>
+        <line x1="60" y1="14" x2="72" y2="48"/>
+        <line x1="240" y1="286" x2="228" y2="252"/>
+        <line x1="14" y1="60" x2="48" y2="72"/>
+        <line x1="286" y1="240" x2="252" y2="228"/>
+        <line x1="286" y1="60" x2="252" y2="72"/>
+        <line x1="14" y1="240" x2="48" y2="228"/>
+        <line x1="240" y1="14" x2="228" y2="48"/>
+        <line x1="60" y1="286" x2="72" y2="252"/>
+      </g>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-badge">World's Longest Written Constitution</div>
+      <h1 id="hero-title">
+        Understand India's
+        <em class="accent">Supreme Law</em>
+      </h1>
+      <p class="hero-sub">
+        Explore every Article, Fundamental Right, landmark case, and amendment of the Indian Constitution — explained clearly for every citizen.
+      </p>
+      <div class="hero-btns">
+        <a href="articles.html" class="btn btn-primary">Explore Articles</a>
+        <a href="preamble.html" class="btn btn-outline">Read the Preamble</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip" role="region" aria-label="Constitution statistics">
+    <div class="stat-item"><div class="stat-num" data-counter="470" data-suffix="+">470+</div><div class="stat-label">Articles</div></div>
+    <div class="stat-item"><div class="stat-num" data-counter="25">25</div><div class="stat-label">Parts</div></div>
+    <div class="stat-item"><div class="stat-num" data-counter="12">12</div><div class="stat-label">Schedules</div></div>
+    <div class="stat-item"><div class="stat-num" data-counter="106">106</div><div class="stat-label">Amendments</div></div>
+    <div class="stat-item"><div class="stat-num" data-counter="6">6</div><div class="stat-label">Fundamental Rights</div></div>
+    <div class="stat-item"><div class="stat-num" data-counter="22">22</div><div class="stat-label">Official Languages</div></div>
+  </div>
+
+  <!-- AMBEDKAR QUOTE -->
+  <section aria-label="Quote by Dr. B.R. Ambedkar" style="background:var(--bg-alt);padding:3.5rem 5%;">
+    <div class="container" style="max-width:820px;">
+      <blockquote class="animate-on-scroll" style="text-align:center;">
+        <p style="font-family:var(--font-display);font-size:clamp(1.1rem,2.2vw,1.5rem);font-style:italic;line-height:1.85;color:var(--text-primary);margin-bottom:1.25rem;position:relative;">
+          <span style="position:absolute;top:-0.5rem;left:-1rem;font-size:3.5rem;color:var(--saffron);opacity:0.25;font-family:Georgia,serif;line-height:1;">&ldquo;</span>
+          Constitution is not a mere lawyer&rsquo;s document, it is a vehicle of Life, and its spirit is always the spirit of Age.
+        </p>
+        <footer style="font-size:0.88rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--saffron);">
+          Dr. B.R. Ambedkar
+          <span style="display:block;font-size:0.78rem;font-weight:400;letter-spacing:0.03em;text-transform:none;color:var(--text-muted);margin-top:0.25rem;">
+            Chairman, Drafting Committee &mdash; Constituent Assembly, 25 November 1949
+          </span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="intro-block">
+        <div class="intro-text animate-on-scroll">
+          <span class="section-tag">About the Constitution</span>
+          <h2 class="section-title" id="intro-title">India's <em>founding document</em></h2>
+          <p>The Constitution of India is the supreme law of the land. Adopted on November 26, 1949 and enacted on January 26, 1950, it is the world's longest written constitution with over 145,000 words.</p>
+          <p>Drafted by the Constituent Assembly under the chairmanship of Dr. B.R. Ambedkar, it took 2 years, 11 months, and 18 days to complete — involving 299 members, 165 days of deliberations, and over 7,600 amendments proposed.</p>
+          <p>It lays down the framework for governance, guarantees fundamental rights to all citizens, and establishes the values of justice, liberty, equality, and fraternity.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
+            <a href="about.html" class="btn btn-ghost">Learn History</a>
+            <a href="preamble.html" class="btn btn-green btn-sm" style="align-self:center;">Read Preamble →</a>
+          </div>
+        </div>
+        <div class="intro-img-panel animate-on-scroll delay-2" style="padding:0;overflow:hidden;border-radius:var(--radius-lg);">
+          <!-- Decorative CSS preamble panel - no external images needed -->
+          <div style="background:linear-gradient(160deg,#FEF9EC,#F5E8C0);padding:2rem 2rem 1.5rem;border-bottom:2px solid rgba(201,150,26,0.3);text-align:center;position:relative;">
+            <div style="position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid rgba(201,150,26,0.2);border-radius:10px;pointer-events:none;"></div>
+            <div style="font-family:'Palatino Linotype',Georgia,serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:#8B6914;margin-bottom:0.6rem;">भारत का संविधान</div>
+            <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:900;color:#5C3200;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">Constitution of India</div>
+            <div style="font-family:'Palatino Linotype',Georgia,serif;font-size:0.92rem;line-height:2;color:#3D1F00;font-style:italic;text-align:justify;hyphens:auto;">
+              WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a <strong>SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC</strong>...
+            </div>
+            <div style="margin-top:1rem;font-size:0.7rem;color:#8B6914;letter-spacing:0.06em;">— Adopted 26 November 1949</div>
+          </div>
+          <div style="padding:1.5rem 2rem;background:linear-gradient(135deg,var(--navy),var(--navy-mid));">
+            <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:0.5rem;color:#fff;">Enacted: 26 January 1950</h3>
+            <p style="color:rgba(255,255,255,0.72);font-size:0.85rem;line-height:1.8;">Constituent Assembly Members: 299<br>Sessions: 11 &nbsp;·&nbsp; Working days: 165</p>
+            <div style="margin-top:1rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;font-size:0.72rem;">Sovereign</span>
+              <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;font-size:0.72rem;">Socialist</span>
+              <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;font-size:0.72rem;">Secular</span>
+              <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;font-size:0.72rem;">Democratic</span>
+              <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;font-size:0.72rem;">Republic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK NAVIGATION -->
+  <section class="section section-alt" aria-labelledby="qn-title">
+    <div class="container">
+      <span class="section-tag">Navigate</span>
+      <h2 class="section-title" id="qn-title">Explore the <em>Constitution</em></h2>
+      <p class="section-subtitle">Jump to any section of the website to begin your constitutional journey.</p>
+      <div class="quick-links-grid">
+        <a href="preamble.html" class="ql-card animate-on-scroll" aria-label="Preamble"><div class="ql-icon">📜</div><div class="ql-label">Preamble</div></a>
+        <a href="articles.html" class="ql-card animate-on-scroll delay-1" aria-label="Articles Explorer"><div class="ql-icon">🔍</div><div class="ql-label">Articles Explorer</div></a>
+        <a href="categories.html" class="ql-card animate-on-scroll delay-2" aria-label="Categories"><div class="ql-icon">📂</div><div class="ql-label">Categories</div></a>
+        <a href="rights.html" class="ql-card animate-on-scroll delay-3" aria-label="Know Your Rights"><div class="ql-icon">⚖️</div><div class="ql-label">Know Your Rights</div></a>
+        <a href="quiz.html" class="ql-card animate-on-scroll" aria-label="Quiz"><div class="ql-icon">🎯</div><div class="ql-label">Quiz</div></a>
+        <a href="cases.html" class="ql-card animate-on-scroll delay-1" aria-label="Landmark Cases"><div class="ql-icon">🏛️</div><div class="ql-label">Landmark Cases</div></a>
+        <a href="amendments.html" class="ql-card animate-on-scroll delay-2" aria-label="Amendments"><div class="ql-icon">📝</div><div class="ql-label">Amendments</div></a>
+        <a href="news.html" class="ql-card animate-on-scroll delay-3" aria-label="News"><div class="ql-icon">📰</div><div class="ql-label">News</div></a>
+        <a href="about.html" class="ql-card animate-on-scroll" aria-label="About"><div class="ql-icon">📖</div><div class="ql-label">History</div></a>
+        <a href="contact.html" class="ql-card animate-on-scroll delay-1" aria-label="Contact"><div class="ql-icon">✉️</div><div class="ql-label">Contact Us</div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DID YOU KNOW -->
+  <section class="section" aria-labelledby="dyk-title">
+    <div class="container">
+      <span class="section-tag">Did You Know?</span>
+      <h2 class="section-title" id="dyk-title">Fascinating <em>Constitution Facts</em></h2>
+      <div class="dyk-grid">
+        <div class="dyk-card animate-on-scroll">
+          <div class="dyk-label">Did You Know?</div>
+          <p>The Indian Constitution is the world's longest written constitution, with over 145,000 words — nearly 5× longer than the US Constitution!</p>
+        </div>
+        <div class="dyk-card animate-on-scroll delay-1">
+          <div class="dyk-label">Did You Know?</div>
+          <p>The original Constitution was handwritten in a calligraphic style by Prem Behari Narain Raizada and beautifully illustrated by artists from Shantiniketan.</p>
+        </div>
+        <div class="dyk-card animate-on-scroll delay-2">
+          <div class="dyk-label">Did You Know?</div>
+          <p>26 November — the date the Constitution was adopted in 1949 — is celebrated as <strong style="color:var(--gold-light)">Constitution Day (Samvidhan Diwas)</strong> since 2015.</p>
+        </div>
+        <div class="dyk-card animate-on-scroll delay-3">
+          <div class="dyk-label">Did You Know?</div>
+          <p>Dr. Ambedkar said in his closing speech: "A Constitution is not a mere lawyers' document; it is a vehicle of Life, and its spirit is always the spirit of the Age."</p>
+        </div>
+        <div class="dyk-card animate-on-scroll">
+          <div class="dyk-label">Did You Know?</div>
+          <p>The original copies of the Constitution are kept in helium-filled cases in the Library of the Parliament of India for preservation.</p>
+        </div>
+        <div class="dyk-card animate-on-scroll delay-1">
+          <div class="dyk-label">Did You Know?</div>
+          <p>India borrowed concepts from at least 10 different constitutions worldwide — the USA (Fundamental Rights), UK (Parliamentary government), Ireland (DPSP), and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div style="background:linear-gradient(135deg,var(--saffron),var(--gold));padding:3rem 5%;text-align:center;">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);color:#fff;margin-bottom:0.75rem;">Ready to test your constitutional knowledge?</h2>
+    <p style="color:rgba(255,255,255,0.85);margin-bottom:1.5rem;font-size:1.05rem;">Take our interactive quiz on Fundamental Rights, key articles, and landmark cases.</p>
+    <a href="quiz.html" class="btn" style="background:#fff;color:var(--saffron);font-weight:700;">Take the Quiz</a>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('navbar-placeholder').innerHTML = renderNavbar('index.html');
+    document.getElementById('footer-placeholder').innerHTML = renderFooter();
+  </script>
+</body>
+</html>

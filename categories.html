@@ -1,0 +1,67 @@
+<!-- categories.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Browse constitutional categories: Fundamental Rights, Directive Principles, Fundamental Duties, and more."/>
+  <title>Categories – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .cat-section { margin-bottom:4rem; }
+    .cat-title { font-family:var(--font-display); font-size:1.6rem; font-weight:700; margin-bottom:0.4rem; display:flex; align-items:center; gap:0.75rem; }
+    .cat-desc { font-size:1rem; color:var(--text-secondary); line-height:1.75; max-width:700px; margin-bottom:2rem; }
+    .cat-divider { height:2px; background:linear-gradient(90deg,var(--saffron),transparent); margin-bottom:2rem; max-width:200px; }
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Organized by Topic</div><h1>Constitution <em>Categories</em></h1><p>Browse articles organized by their constitutional category — from Fundamental Rights to Directive Principles to the structure of government.</p></div>
+<main>
+  <section class="section"><div class="container" id="cats-container"></div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('categories.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+const CAT_META = {
+  'Fundamental Rights': { icon:'🛡️', color:'saffron', desc:'Articles 12–35 (Part III). The cornerstone of the Constitution — enforceable rights guaranteed to every person in India. Violation can be challenged directly in the Supreme Court.' },
+  'DPSP': { icon:'🌿', color:'green', desc:'Articles 36–51 (Part IV). Directive Principles are non-justiciable guidelines to the State. They represent the socio-economic goals of the Constitution and form the conscience of the law.' },
+  'Duties': { icon:'🤝', color:'navy', desc:'Article 51A (Part IVA). Eleven fundamental duties of every Indian citizen — added by the 42nd and 86th Amendments. They complement rights by reminding citizens of their obligations to society.' },
+  'Union': { icon:'🏛️', color:'gold', desc:'Part V covers the President, Vice President, Parliament, Supreme Court, and Union Executive — the structure of the Central Government.' },
+  'Judiciary': { icon:'⚖️', color:'saffron', desc:'Articles covering the Supreme Court and High Courts — the guardians of the Constitution who ensure every law and executive action conforms to constitutional principles.' },
+  'Federal': { icon:'🗺️', color:'green', desc:'Distribution of legislative powers between the Centre and States using the Three Lists — Union, State, and Concurrent.' },
+  'Emergency': { icon:'🚨', color:'navy', desc:'Part XVIII provisions for three types of emergencies — National, State (President\'s Rule), and Financial — that alter the federal balance.' },
+  'Amendment': { icon:'📝', color:'gold', desc:'Article 368 — the procedure for amending the Constitution, subject to the Basic Structure Doctrine established in Kesavananda Bharati (1973).' },
+  'Elections': { icon:'🗳️', color:'saffron', desc:'Articles governing the Election Commission, universal adult franchise, and the conduct of free and fair elections.' },
+  'Finance': { icon:'💰', color:'green', desc:'Articles on the Finance Commission, Consolidated Fund, and distribution of financial resources between Centre and States.' },
+  'Rights': { icon:'📋', color:'navy', desc:'Other rights and protections including the right to property (legal right) and official language provisions.' },
+  'Language': { icon:'🔤', color:'gold', desc:'Part XVII — Official language provisions including Hindi as the Union\'s official language and recognition of 22 scheduled languages.' },
+};
+
+const grouped = {};
+ARTICLES.forEach(a => { if (!grouped[a.category]) grouped[a.category] = []; grouped[a.category].push(a); });
+
+const container = document.getElementById('cats-container');
+Object.entries(grouped).forEach(([cat, arts]) => {
+  const meta = CAT_META[cat] || { icon:'📄', color:'saffron', desc:'' };
+  container.innerHTML += `
+    <div class="cat-section">
+      <div class="cat-title"><span>${meta.icon}</span>${cat} <span class="badge badge-${meta.color}" style="font-size:0.7rem;">${arts.length} Articles</span></div>
+      <div class="cat-divider"></div>
+      <p class="cat-desc">${meta.desc}</p>
+      <div class="grid-3">
+        ${arts.map(a => `
+          <article class="article-card animate-on-scroll" onclick="window.location='articles.html?id=${a.id}'">
+            <div class="article-num">${a.num}</div>
+            <div class="article-title">${a.title}</div>
+            <div class="article-snippet">${a.snippet}</div>
+            <div class="article-footer"><span class="badge badge-${meta.color}">${a.tag}</span></div>
+          </article>`).join('')}
+      </div>
+    </div>`;
+});
+</script>
+</body>
+</html>

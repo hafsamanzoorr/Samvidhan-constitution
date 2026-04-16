@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Test your knowledge of the Indian Constitution with our interactive MCQ quiz. Easy, Medium, and Hard levels."/>
+  <meta name="keywords" content="Indian Constitution Quiz, MCQ, Fundamental Rights Quiz, Constitutional Law Test"/>
+  <title>Quiz – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <div class="page-header">
+    <div class="ph-eyebrow">Interactive</div>
+    <h1>Constitution <em>Quiz</em></h1>
+    <p>Test your knowledge across Easy, Medium, and Hard levels. Each quiz has 10 questions with detailed explanations.</p>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <!-- INTRO SCREEN -->
+        <div id="quiz-intro" style="max-width:640px;margin:0 auto;text-align:center;">
+          <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:0.75rem;">Choose Difficulty</h2>
+          <p style="color:var(--text-secondary);margin-bottom:2rem;">Each level has 10 questions. Read each question carefully and select the best answer.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;" role="group" aria-label="Choose difficulty">
+            <button class="btn btn-green diff-btn active" data-diff="easy" onclick="setDiff('easy',this)">🟢 Easy</button>
+            <button class="btn btn-ghost diff-btn" data-diff="medium" onclick="setDiff('medium',this)">🟡 Medium</button>
+            <button class="btn diff-btn" style="background:var(--bg-alt);color:var(--text-primary);" data-diff="hard" onclick="setDiff('hard',this)">🔴 Hard</button>
+          </div>
+          <div id="diff-desc" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:2rem;text-align:left;font-size:0.92rem;color:var(--text-secondary);line-height:1.7;">
+            <strong style="color:var(--green);">Easy:</strong> Basic questions on Constitution facts, Fundamental Rights, and key articles. Perfect for beginners and school students.
+          </div>
+          <button class="btn btn-primary" style="padding:0.85rem 3rem;font-size:1rem;" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <!-- QUIZ CARD -->
+        <div id="quiz-game" style="display:none;">
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <span class="quiz-q-num" id="q-counter">Question 1 of 10</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--saffron)" id="score-counter">Score: 0</span>
+            </div>
+            <div class="quiz-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+              <div class="quiz-progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+            <div class="quiz-question" id="quiz-question"></div>
+            <div class="quiz-options" id="quiz-options" role="list"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="next-btn" style="display:none;" onclick="nextQ()">Next Question</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="quiz-result" style="display:none;max-width:520px;margin:0 auto;">
+          <div class="quiz-card quiz-result">
+            <div class="quiz-score-circle" id="score-circle">
+              <div class="quiz-score-num" id="final-score">0</div>
+              <div class="quiz-score-denom">out of 10</div>
+            </div>
+            <h2 id="result-title" style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:0.5rem;"></h2>
+            <p id="result-msg" style="color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;"></p>
+            <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="restartQuiz()">Try Again</button>
+              <a href="articles.html" class="btn btn-ghost">Explore Articles</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('navbar-placeholder').innerHTML = renderNavbar('quiz.html');
+    document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+    const DIFF_DESC = {
+      easy: '<strong style="color:var(--green);">Easy:</strong> Basic questions on Constitution facts, Fundamental Rights, and key articles. Perfect for beginners and school students.',
+      medium: '<strong style="color:var(--gold);">Medium:</strong> Questions on landmark cases, amendments, constitutional doctrines, and detailed article provisions. For regular students.',
+      hard: '<strong style="color:#E53E3E;">Hard:</strong> Advanced questions on constitutional history, doctrines, case citations, and fine points of law. For serious learners and aspirants.'
+    };
+
+    let difficulty = 'easy';
+    let questions = [];
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function setDiff(d, btn) {
+      difficulty = d;
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active','btn-primary','btn-green'));
+      btn.classList.add('active');
+      if (d === 'easy') btn.classList.add('btn-green');
+      else if (d === 'medium') btn.classList.add('btn-primary');
+      document.getElementById('diff-desc').innerHTML = DIFF_DESC[d];
+    }
+
+    function shuffle(arr) {
+      return arr.map(v => [Math.random(), v]).sort(([a],[b]) => a-b).map(([,v]) => v);
+    }
+
+    function startQuiz() {
+      questions = shuffle([...QUIZ_DATA[difficulty]]).slice(0, 10);
+      current = 0; score = 0; answered = false;
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-game').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      renderQ();
+    }
+
+    function renderQ() {
+      answered = false;
+      const q = questions[current];
+      const total = questions.length;
+      document.getElementById('q-counter').textContent = `Question ${current+1} of ${total}`;
+      document.getElementById('score-counter').textContent = `Score: ${score}`;
+      document.getElementById('progress-fill').style.width = `${(current/total)*100}%`;
+      document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', Math.round((current/total)*100));
+      document.getElementById('quiz-question').textContent = q.q;
+      document.getElementById('quiz-feedback').className = 'quiz-feedback';
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const LETTERS = ['A','B','C','D'];
+      document.getElementById('quiz-options').innerHTML = q.opts.map((opt, i) => `
+        <button class="quiz-opt" onclick="selectAns(${i})" role="radio" aria-checked="false" aria-label="Option ${LETTERS[i]}: ${opt}">
+          <span class="opt-letter">${LETTERS[i]}</span>
+          ${opt}
+        </button>`).join('');
+    }
+
+    function selectAns(idx) {
+      if (answered) return;
+      answered = true;
+      const q = questions[current];
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach(b => { b.disabled = true; });
+      const correct = idx === q.ans;
+      if (correct) { btns[idx].classList.add('correct'); score++; }
+      else { btns[idx].classList.add('wrong'); btns[q.ans].classList.add('correct'); }
+      document.getElementById('score-counter').textContent = `Score: ${score}`;
+      const fb = document.getElementById('quiz-feedback');
+      fb.textContent = (correct ? '✓ Correct! ' : '✗ Incorrect. ') + q.exp;
+      fb.className = `quiz-feedback show ${correct ? 'correct-fb' : 'wrong-fb'}`;
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = current + 1 < questions.length ? 'Next Question' : 'See Results';
+    }
+
+    function nextQ() {
+      current++;
+      if (current >= questions.length) showResult();
+      else renderQ();
+    }
+
+    function showResult() {
+      document.getElementById('quiz-game').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('final-score').textContent = score;
+      const pct = (score / questions.length) * 100;
+      let title, msg;
+      if (pct === 100) { title = 'Perfect Score! 🏆'; msg = 'Outstanding! You have mastered the Indian Constitution. Dr. Ambedkar would be proud of your knowledge!'; }
+      else if (pct >= 80) { title = 'Excellent! 🌟'; msg = 'You have a strong grasp of the Constitution. Keep learning and aim for a perfect score next time!'; }
+      else if (pct >= 60) { title = 'Good Effort! 👍'; msg = 'Decent performance! Review the explanations provided and explore the Articles section to strengthen your understanding.'; }
+      else if (pct >= 40) { title = 'Keep Going! 📚'; msg = 'A fair attempt. Visit the Preamble, Fundamental Rights, and History sections to build a stronger foundation.'; }
+      else { title = 'Keep Learning! 🌱'; msg = 'The Constitution is vast and fascinating. Start with the Preamble page, explore the categories, and try the quiz again!'; }
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-msg').textContent = msg;
+      if (pct < 40) document.getElementById('score-circle').style.background = 'linear-gradient(135deg,#6B7A92,#94A3B8)';
+    }
+
+    function restartQuiz() {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-intro').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

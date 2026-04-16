@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Search and explore articles of the Indian Constitution by number, keyword, or category. Save bookmarks with localStorage."/>
+  <meta name="keywords" content="Indian Constitution Articles, Article 21, Article 14, Fundamental Rights Articles, Search Constitution"/>
+  <title>Articles Explorer – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <div class="page-header" role="banner">
+    <div class="ph-eyebrow">Search &amp; Explore</div>
+    <h1>Articles <em>Explorer</em></h1>
+    <p>Search every article by number, keyword, or topic. Click any card for a full explanation. Bookmark to save for later.</p>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <!-- SEARCH + FILTERS -->
+        <div style="max-width:640px;margin-bottom:1.5rem;">
+          <div class="search-wrap" role="search">
+            <label for="article-search" class="sr-only">Search articles</label>
+            <input type="search" id="article-search" class="search-input" placeholder="Search by article number, keyword, or topic..." aria-label="Search articles"/>
+            <button class="search-btn" onclick="doSearch()" aria-label="Submit search">Search</button>
+          </div>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Filter by category" id="filter-pills"></div>
+
+        <!-- BOOKMARKS TOGGLE -->
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap;">
+          <span id="results-count" style="font-size:0.85rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;"></span>
+          <button onclick="toggleBookmarkView()" id="bm-toggle" class="btn btn-ghost btn-sm">🔖 View Saved (0)</button>
+        </div>
+
+        <!-- GRID -->
+        <div class="grid-3" id="articles-grid" role="list" aria-label="Articles list"></div>
+        <div id="no-results" style="display:none;text-align:center;padding:4rem 2rem;color:var(--text-muted);">
+          <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.5rem;">No articles found</h3>
+          <p>Try a different keyword or clear the filters.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ARTICLE DETAIL MODAL -->
+  <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <div id="modal-num" style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--saffron);margin-bottom:0.5rem;"></div>
+      <h2 id="modal-title" class="section-title" style="font-size:1.6rem;margin-bottom:0.5rem;"></h2>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button id="modal-bm-btn" class="btn btn-ghost btn-sm" onclick="modalBookmark()">🔖 Save Article</button>
+        <button class="btn btn-sm" style="background:var(--bg-alt);color:var(--text-secondary);" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('navbar-placeholder').innerHTML = renderNavbar('articles.html');
+    document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+    const CATEGORIES = ['All', ...new Set(ARTICLES.map(a => a.category))];
+    let activeCategory = 'All';
+    let activeSearch = '';
+    let showingBookmarks = false;
+    let currentArticleId = null;
+
+    function renderPills() {
+      const pills = document.getElementById('filter-pills');
+      pills.innerHTML = CATEGORIES.map(cat =>
+        `<button class="pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+      ).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      showingBookmarks = false;
+      document.getElementById('bm-toggle').textContent = `🔖 View Saved (${getBookmarks().length})`;
+      renderPills();
+      renderArticles();
+    }
+
+    function filtered() {
+      let arr = showingBookmarks
+        ? ARTICLES.filter(a => isBookmarked(a.id))
+        : ARTICLES.filter(a => activeCategory === 'All' || a.category === activeCategory);
+      if (activeSearch) {
+        const q = activeSearch.toLowerCase();
+        arr = arr.filter(a =>
+          a.num.toLowerCase().includes(q) ||
+          a.title.toLowerCase().includes(q) ||
+          a.snippet.toLowerCase().includes(q) ||
+          a.tag.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q)
+        );
+      }
+      return arr;
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      const noRes = document.getElementById('no-results');
+      const count = document.getElementById('results-count');
+      const arr = filtered();
+      count.textContent = `Showing ${arr.length} of ${ARTICLES.length} articles`;
+      if (!arr.length) { grid.innerHTML = ''; noRes.style.display = 'block'; return; }
+      noRes.style.display = 'none';
+      grid.innerHTML = arr.map(a => `
+        <article class="article-card animate-on-scroll" role="listitem" onclick="openModal(${a.id})">
+          <div class="article-num">${a.num}</div>
+          <div class="article-title">${a.title}</div>
+          <div class="article-snippet">${a.snippet}</div>
+          <div class="article-footer">
+            <span class="badge badge-saffron">${a.tag}</span>
+            <button class="bookmark-btn ${isBookmarked(a.id) ? 'saved' : ''}"
+              onclick="event.stopPropagation();bm(${a.id},this)"
+              aria-label="${isBookmarked(a.id) ? 'Remove bookmark' : 'Bookmark article'}">
+              ${isBookmarked(a.id) ? '🔖' : '🏷️'}
+            </button>
+          </div>
+        </article>`).join('');
+      initScrollAnimations();
+    }
+
+    function bm(id, btn) {
+      const saved = toggleBookmark(id);
+      btn.classList.toggle('saved', saved);
+      btn.textContent = saved ? '🔖' : '🏷️';
+      btn.setAttribute('aria-label', saved ? 'Remove bookmark' : 'Bookmark article');
+      document.getElementById('bm-toggle').textContent = `🔖 View Saved (${getBookmarks().length})`;
+      if (currentArticleId === id) {
+        document.getElementById('modal-bm-btn').textContent = saved ? '🔖 Saved!' : '🔖 Save Article';
+      }
+    }
+
+    function doSearch() {
+      activeSearch = document.getElementById('article-search').value.trim();
+      renderArticles();
+    }
+
+    document.getElementById('article-search').addEventListener('input', function() {
+      activeSearch = this.value.trim();
+      renderArticles();
+    });
+
+    function toggleBookmarkView() {
+      showingBookmarks = !showingBookmarks;
+      const btn = document.getElementById('bm-toggle');
+      btn.textContent = showingBookmarks ? '← Back to All Articles' : `🔖 View Saved (${getBookmarks().length})`;
+      if (showingBookmarks) activeCategory = 'All';
+      renderPills();
+      renderArticles();
+    }
+
+    function openModal(id) {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      currentArticleId = id;
+      document.getElementById('modal-num').textContent = a.num;
+      document.getElementById('modal-title').textContent = a.title;
+      document.getElementById('modal-meta').innerHTML = `<span class="badge badge-saffron">${a.tag}</span><span class="badge badge-navy">Part ${a.part}</span>`;
+      document.getElementById('modal-body').innerHTML = a.body;
+      document.getElementById('modal-bm-btn').textContent = isBookmarked(id) ? '🔖 Saved!' : '🔖 Save Article';
+      document.getElementById('article-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      currentArticleId = null;
+      renderArticles();
+    }
+
+    function modalBookmark() {
+      if (!currentArticleId) return;
+      const saved = toggleBookmark(currentArticleId);
+      document.getElementById('modal-bm-btn').textContent = saved ? '🔖 Saved!' : '🔖 Save Article';
+      document.getElementById('bm-toggle').textContent = `🔖 View Saved (${getBookmarks().length})`;
+    }
+
+    document.getElementById('article-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Check URL param for direct article
+    const urlParams = new URLSearchParams(window.location.search);
+    const directId = urlParams.get('id');
+    if (directId) setTimeout(() => openModal(+directId), 300);
+
+    renderPills();
+    renderArticles();
+  </script>
+</body>
+</html>

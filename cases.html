@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Explore landmark Supreme Court cases that shaped the Indian Constitution — Kesavananda Bharati, Maneka Gandhi, Puttaswamy, and more."/>
+  <meta name="keywords" content="Indian Supreme Court Cases, Landmark Cases, Kesavananda Bharati, Basic Structure, Maneka Gandhi"/>
+  <title>Landmark Cases – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Supreme Court Jurisprudence</div><h1>Landmark <em>Cases</em></h1><p>12 cases that shaped the Constitution — from the Basic Structure Doctrine to the Right to Privacy. Search or filter by category.</p></div>
+<main>
+  <section class="section"><div class="container">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;align-items:stretch;">
+      <div class="search-wrap" style="flex:1;min-width:240px;" role="search">
+        <input type="search" class="search-input" id="cases-search" placeholder="Search case name, year, or topic..." aria-label="Search cases"/>
+        <button class="search-btn" onclick="renderCases()" aria-label="Search">Search</button>
+      </div>
+    </div>
+    <div class="pill-group" role="group" aria-label="Filter by category" id="case-pills"></div>
+    <div class="grid-2" id="cases-grid"></div>
+    <div id="no-cases" style="display:none;text-align:center;padding:3rem;color:var(--text-muted);">No cases found. Try a different search.</div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('cases.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+let caseFilter = 'All';
+const caseCategories = ['All', ...new Set(CASES.map(c => c.category))];
+
+function renderCasePills() {
+  document.getElementById('case-pills').innerHTML = caseCategories.map(c =>
+    `<button class="pill ${c===caseFilter?'active':''}" onclick="setCaseFilter('${c}')">${c}</button>`).join('');
+}
+
+function setCaseFilter(cat) { caseFilter = cat; renderCasePills(); renderCases(); }
+
+function renderCases() {
+  const q = document.getElementById('cases-search').value.toLowerCase().trim();
+  const arr = CASES.filter(c => {
+    const matchCat = caseFilter === 'All' || c.category === caseFilter;
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || String(c.year).includes(q) || c.article.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  const grid = document.getElementById('cases-grid');
+  const noRes = document.getElementById('no-cases');
+  if (!arr.length) { grid.innerHTML=''; noRes.style.display='block'; return; }
+  noRes.style.display='none';
+  grid.innerHTML = arr.map(c => `
+    <article class="case-card animate-on-scroll">
+      <div class="case-meta">
+        <span class="badge badge-saffron">${c.year}</span>
+        <span class="badge badge-navy">${c.article}</span>
+        <span class="badge badge-green">${c.category}</span>
+      </div>
+      <div class="case-title">${c.name}</div>
+      <div class="case-desc">${c.desc}</div>
+    </article>`).join('');
+  initScrollAnimations();
+}
+
+document.getElementById('cases-search').addEventListener('input', renderCases);
+renderCasePills();
+renderCases();
+</script>
+</body>
+</html>

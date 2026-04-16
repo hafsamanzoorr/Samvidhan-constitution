@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Contact the Samvidhan team — suggestions, corrections, and educational inquiries welcome."/>
+  <title>Contact Us – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:4rem; align-items:start; }
+    .info-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; }
+    .info-item { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.75rem; }
+    .info-item:last-child { margin-bottom:0; }
+    .info-icon { font-size:1.5rem; flex-shrink:0; margin-top:0.1rem; }
+    .info-item h4 { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
+    .info-item p { font-size:0.9rem; color:var(--text-secondary); line-height:1.65; }
+    .info-item a { color:var(--saffron); }
+    @media(max-width:768px){ .contact-grid { grid-template-columns:1fr; } }
+    .faq-item { border-bottom:1px solid var(--border); padding-bottom:1.25rem; margin-bottom:1.25rem; }
+    .faq-item:last-child { border-bottom:none; margin-bottom:0; }
+    .faq-q { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:0.4rem; }
+    .faq-a { font-size:0.9rem; color:var(--text-secondary); line-height:1.65; }
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Get in Touch</div><h1>Contact <em>Us</em></h1><p>We welcome questions, corrections, feedback, and collaboration. Fill out the form and we'll get back to you.</p></div>
+<main>
+  <section class="section"><div class="container">
+    <div class="contact-grid">
+
+      <!-- INFO SIDE -->
+      <div>
+        <div class="info-card animate-on-scroll">
+          <h2 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:1.5rem;">Other Ways to Connect</h2>
+          <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection#dcb4b9b0b0b39cbfb3b2afa8b5a8a9afacb4b9aeb9f2b5b2"><span class="__cf_email__" data-cfemail="eb838e878784ab888485989f829f9e989b838e998ec58285">[email&#160;protected]</span></a><br>Questions, corrections &amp; collaboration.</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🌐</div>
+            <div><h4>Official Constitution Text</h4><p><a href="https://legislative.gov.in" target="_blank" rel="noopener">legislative.gov.in</a><br>Ministry of Law &amp; Justice, Govt. of India.</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🏫</div>
+            <div><h4>Educational Use</h4><p>Teachers and students may freely use this resource for classrooms, workshops, and civics programs. Attribution appreciated.</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⚠️</div>
+            <div><h4>Disclaimer</h4><p>Samvidhan is an independent educational project. Not affiliated with the Government of India. Not legal advice.</p></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:1.25rem;" class="animate-on-scroll">Frequently Asked Questions</h3>
+          <div id="faq-container" class="animate-on-scroll"></div>
+        </div>
+      </div>
+
+      <!-- FORM SIDE -->
+      <div class="animate-on-scroll delay-2">
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:0.5rem;">Send a Message</h2>
+        <p style="color:var(--text-secondary);margin-bottom:2rem;font-size:0.95rem;">All fields are required. We respond within 24–48 hours.</p>
+
+        <form id="contact-form" novalidate aria-label="Contact form">
+          <div class="form-group">
+            <label for="f-name">Full Name</label>
+            <input type="text" id="f-name" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" aria-required="true"/>
+            <div class="form-error" id="err-name">Please enter your full name.</div>
+          </div>
+          <div class="form-group">
+            <label for="f-email">Email Address</label>
+            <input type="email" id="f-email" name="email" placeholder="e.g. priya@example.com" autocomplete="email" aria-required="true"/>
+            <div class="form-error" id="err-email">Please enter a valid email address.</div>
+          </div>
+          <div class="form-group">
+            <label for="f-subject">Subject</label>
+            <select id="f-subject" name="subject" aria-required="true">
+              <option value="">Select a topic...</option>
+              <option>Question about an Article</option>
+              <option>Factual Correction</option>
+              <option>Feedback / Suggestion</option>
+              <option>Educational Partnership</option>
+              <option>Technical Issue</option>
+              <option>General Inquiry</option>
+            </select>
+            <div class="form-error" id="err-subject">Please select a subject.</div>
+          </div>
+          <div class="form-group">
+            <label for="f-message">Your Message</label>
+            <textarea id="f-message" name="message" placeholder="Write your message here... Please be as specific as possible." aria-required="true"></textarea>
+            <div class="form-error" id="err-message">Please enter your message (at least 20 characters).</div>
+          </div>
+          <div class="alert alert-success" id="form-success" role="alert" aria-live="polite">
+            ✅ Thank you! Your message has been sent successfully. We'll respond within 24–48 hours.
+          </div>
+          <div class="alert alert-error" id="form-error-global" role="alert" aria-live="polite">
+            ❌ Please fix the errors above before submitting.
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;padding:0.9rem;font-size:1rem;">Send Message ✈️</button>
+        </form>
+      </div>
+
+    </div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('contact.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+const FAQS = [
+  { q:'Is Samvidhan affiliated with the Government of India?', a:'No. Samvidhan is an independent educational project. For the official and legally authoritative text, please refer to legislative.gov.in.' },
+  { q:'How accurate is the information on this site?', a:'We strive for accuracy and welcome corrections. If you find an error, please report it through the contact form.' },
+  { q:'Can I use this content for school projects?', a:'Yes! All content is meant for educational use. Please cite Samvidhan as your source. For commercial or publication use, contact us first.' },
+  { q:'Are bookmarks saved permanently?', a:'Bookmarks are saved in your browser\'s localStorage. They persist as long as you don\'t clear your browser data. They are not backed up to any server.' },
+];
+
+document.getElementById('faq-container').innerHTML = FAQS.map(f => `
+  <div class="faq-item"><div class="faq-q">${f.q}</div><div class="faq-a">${f.a}</div></div>`).join('');
+
+// Form validation
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const subject = document.getElementById('f-subject').value;
+  const message = document.getElementById('f-message').value.trim();
+
+  let valid = true;
+  // Clear errors
+  document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+  document.getElementById('form-success').classList.remove('show');
+  document.getElementById('form-error-global').classList.remove('show');
+
+  if (!name || name.length < 2) {
+    document.getElementById('err-name').classList.add('show'); valid = false;
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailRegex.test(email)) {
+    document.getElementById('err-email').classList.add('show'); valid = false;
+  }
+  if (!subject) {
+    document.getElementById('err-subject').classList.add('show'); valid = false;
+  }
+  if (!message || message.length < 20) {
+    document.getElementById('err-message').classList.add('show'); valid = false;
+  }
+
+  if (!valid) {
+    document.getElementById('form-error-global').classList.add('show');
+    return;
+  }
+
+  // S

@@ -1,0 +1,49 @@
+<!-- news.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Latest constitutional and legal news from India — Supreme Court judgments, amendments, and civic updates."/>
+  <title>News – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">Constitutional Updates</div><h1>Constitutional <em>News</em></h1><p>Stay updated on the latest Supreme Court judgments, constitutional developments, and civic news from India.</p></div>
+<main>
+  <section class="section"><div class="container">
+    <span class="section-tag">Latest</span>
+    <h2 class="section-title">Top <em>Stories</em></h2>
+    <p class="section-subtitle">Recent developments in Indian constitutional law and governance.</p>
+    <div class="grid-3" id="news-grid"></div>
+    <div style="margin-top:3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;">
+      <div style="font-size:2rem;margin-bottom:0.75rem;"></div>
+      <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.5rem;">Stay Informed</h3>
+      <p style="color:var(--text-secondary);font-size:0.95rem;max-width:480px;margin:0 auto 1.25rem;">This section contains curated static content for educational purposes. For live updates, visit official sources.</p>
+      <a href="https://main.sci.gov.in" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Supreme Court of India ↗</a>
+      <a href="https://legislative.gov.in" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-left:0.5rem;">Ministry of Law ↗</a>
+    </div>
+  </div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('news.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+document.getElementById('news-grid').innerHTML = NEWS.map(n => `
+  <article class="news-card animate-on-scroll">
+    <div class="news-thumb ${n.theme}" aria-hidden="true">${n.icon}</div>
+    <div class="news-body">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+        ${n.latest ? '<span class="badge latest-tag">Latest</span>' : ''}
+        <span class="badge badge-navy">${n.category}</span>
+      </div>
+      <div class="news-date">${n.date}</div>
+      <h2 class="news-title">${n.title}</h2>
+      <p class="news-desc">${n.desc}</p>
+      <span class="news-link" aria-label="Read more about ${n.title}">Read more →</span>
+    </div>
+  </article>`).join('');
+</script>
+</body>
+</html>

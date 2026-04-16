@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Explore the Preamble of the Indian Constitution with keyword explanations and interactive hover effects."/>
+  <meta name="keywords" content="Preamble India, Sovereign Socialist Secular Democratic Republic, Constitution Preamble, Keywords"/>
+  <title>Preamble – Samvidhan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .kw-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.25rem; margin-top:3rem; }
+    .kw-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; transition:all var(--transition); }
+    .kw-card:hover { border-color:var(--saffron); box-shadow:var(--shadow-sm); }
+    .preamble-wrap { padding:4rem 0; }
+    .kw-word { font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--saffron); margin-bottom:0.5rem; }
+    .kw-meaning { font-size:0.92rem; color:var(--text-secondary); line-height:1.7; }
+    /* Improved keyword hover area & tooltip */
+    .preamble-text .kw {
+      display: inline;
+      padding: 0.15em 0.35em;
+      border-radius: 3px;
+      background: rgba(139,32,0,0.06);
+      border-bottom: 2px solid rgba(139,32,0,0.45);
+      cursor: pointer;
+      position: relative;
+    }
+    body.dark .preamble-text .kw { background: rgba(245,146,74,0.08); }
+    .preamble-text .kw .tooltip-box {
+      min-width: 280px;
+      max-width: 340px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      padding: 0.85rem 1.1rem;
+      white-space: normal;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(100% + 10px);
+    }
+    @media (max-width: 600px) {
+      .preamble-text .kw .tooltip-box {
+        left: 0;
+        transform: none;
+        min-width: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-header"><div class="ph-eyebrow">The Soul of the Constitution</div><h1>The <em>Preamble</em></h1><p>The Preamble is the introductory statement of the Constitution that expresses its philosophy and objectives. Hover over highlighted keywords to learn their significance.</p></div>
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="preamble-wrap">
+        <div class="preamble-doc animate-on-scroll">
+          <div class="preamble-header">
+            <div style="width:48px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 0.6rem;"></div>
+            <div style="font-size:1.4rem;letter-spacing:0.3em;color:var(--gold);margin-bottom:0.6rem;">✦ ✦ ✦</div>
+            <div class="preamble-title">Constitution of India</div>
+            <div style="font-size:1.1rem;color:var(--gold);margin-top:0.3rem;font-family:serif;">भारत का संविधान</div>
+            <div class="preamble-divider"></div>
+          </div>
+          <p class="preamble-text" id="preamble-text"></p>
+        </div>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <span class="section-tag">Word by Word</span>
+        <h2 class="section-title">Key <em>Words Explained</em></h2>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;">Source: Constitution of India, Ministry of Law &amp; Justice &mdash; <a href="https://legislative.gov.in" target="_blank" rel="noopener" style="color:var(--saffron);">legislative.gov.in</a></p>
+        <div class="kw-grid" id="kw-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="script.js"></script>
+<script>
+document.getElementById('navbar-placeholder').innerHTML = renderNavbar('preamble.html');
+document.getElementById('footer-placeholder').innerHTML = renderFooter();
+
+const KEYWORDS = [
+  {word:"WE, THE PEOPLE OF INDIA",meaning:"Establishes that the Constitution derives its authority from the people themselves — the principle of popular sovereignty. Not from a monarch, colonial power, or God."},
+  {word:"SOVEREIGN",meaning:"India is fully independent — not subject to any external authority. It can make its own foreign policy, sign treaties, and govern itself without interference from any other nation."},
+  {word:"SOCIALIST",meaning:"Added by the 42nd Amendment (1976). Signifies commitment to reducing inequality and preventing concentration of wealth. India follows a mixed economy — neither purely capitalist nor purely socialist."},
+  {word:"SECULAR",meaning:"Added by the 42nd Amendment (1976). The State has no official religion. All religions are treated equally; the government neither promotes nor discriminates against any religion."},
+  {word:"DEMOCRATIC",meaning:"The government is of the people, by the people, for the people. Citizens elect representatives through free and fair elections. Universal adult franchise is guaranteed."},
+  {word:"REPUBLIC",meaning:"The head of state (President) is elected — not a hereditary monarch. Breaks from India's colonial past and affirms popular sovereignty over aristocratic lineage."},
+  {word:"JUSTICE",meaning:"Three-fold: Social (no discrimination by caste, religion, sex), Economic (equitable distribution of resources), Political (equal political rights). These ideals guide legislation."},
+  {word:"LIBERTY",meaning:"Freedom of thought, expression, belief, faith, and worship. Protected as Fundamental Rights under Articles 19–22, subject to reasonable restrictions in public interest."},
+  {word:"EQUALITY",meaning:"Article 14 — equality before law. Article 15 — no discrimination. Article 16 — equal opportunity. The promise of equality is a core constitutional value central to every right."},
+  {word:"FRATERNITY",meaning:"Brotherhood among all citizens, transcending caste, religion, and region. It binds the nation together and ensures individual liberty is exercised without harming the dignity of others."},
+];
+
+const PREAMBLE_TEXT = `WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens:
+
+JUSTICE, social, economic and political;
+
+LIBERTY of thought, expression, belief, faith and worship;
+
+EQUALITY of status and of opportunity;
+
+and to promote among them all
+
+FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation;
+
+IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.`;
+
+// Render preamble with interactive keywords
+let preambleHTML = PREAMBLE_TEXT;
+KEYWORDS.forEach(kw => {
+  const safeWord = kw.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  preambleHTML = preambleHTML.replace(
+    new RegExp(safeWord, 'g'),
+    `<span class="kw has-tooltip" tabindex="0" role="term" aria-label="${kw.word}: ${kw.meaning}">${kw.word}<span class="tooltip-box">${kw.meaning}</span></span>`
+  );
+});
+preambleHTML = preambleHTML.replace(/\n\n/g,'</p><p class="preamble-text" style="margin-top:1rem;">').replace(/\n/g,'<br/>');
+document.getElementById('preamble-text').innerHTML = preambleHTML;
+
+document.getElementById('kw-grid').innerHTML = KEYWORDS.map((kw,i) => `
+  <div class="kw-card animate-on-scroll delay-${i%4}">
+    <div class="kw-word">${kw.word}</div>
+    <div class="kw-meaning">${kw.meaning}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>
